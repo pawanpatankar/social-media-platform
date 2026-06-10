@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  server:
+    build: ./server
+    container_name: social-backend
+    ports:
+      - "5000:5000"
+    # This pulls your MongoDB URI from your local .env file
+    env_file:
+      - ./server/.env 
+
+  client:
+    build: ./client
+    container_name: social-frontend
+    ports:
+      - "3000:80" # Maps localhost:3000 to Nginx's internal port 80
+    depends_on:
+      - server
