@@ -9,7 +9,10 @@ services:
     # This pulls your MongoDB URI from your local .env file
     env_file:
       - ./server/.env 
-
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+      - 1.1.1.1
   client:
     build: ./client
     container_name: social-frontend
